@@ -8,22 +8,23 @@ with interactive examples drawn with SFML 3.
 
 ## Build
 
-Requires CMake 3.24+ and a C++17 compiler. SFML is downloaded and built automatically
-(FetchContent), so it does not have to be installed.
+The build system is [nobcpp](https://github.com/FelixKimmerle/nobcpp), a single header in this
+repository. It needs a C++20 compiler (neat itself is C++17), CMake and git. SFML is downloaded and
+built automatically, so it does not have to be installed.
 
-    cmake -S . -B build
-    cmake --build build
+    c++ -std=c++20 -o nobcpp nobcpp.cpp   # once, it rebuilds itself afterwards
+    ./nobcpp release
 
 On Linux, building SFML needs the usual system development packages
 (X11, Xrandr, Xcursor, Xi, OpenGL, udev).
 
 ## Run
 
-    ./build/neat                          # XOR, interactive
-    ./build/neat --task circle            # the larger example
-    ./build/neat --seed 42                # reproducible run
-    ./build/neat --bench 100              # repeat the paper's XOR experiment 100 times
-    ./build/neat --task circle --bench 30
+    ./build/release/neat                          # XOR, interactive
+    ./build/release/neat --task circle            # the larger example
+    ./build/release/neat --seed 42                # reproducible run
+    ./build/release/neat --bench 100              # repeat the paper's XOR experiment 100 times
+    ./build/release/neat --task circle --bench 30
 
 ### Options
 
